@@ -1,0 +1,6 @@
+# dsh-self-analyze 组合包 patch 层：自激活（作为官方 profile bundle 装配后无需手改配置）。
+# 只注册 /analyze 命令；无任何外部依赖，配置可选。
+- insert:
+    - id: dsh-self-analyze
+      name: '@dsh-external/dsh-self-analyze'
+      config: {}
