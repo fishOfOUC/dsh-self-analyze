@@ -57,19 +57,33 @@ profile `cordis.patch.yml` 覆盖（全部可选，有默认值）：
 
 ## 安装（给他人）
 
+> 包名是作用域名 **`@dsh-external/dsh-self-analyze`**（带 `@`），不是 `dsh-self-analyze`。
+> 装配时必须全程用完整作用域名（作为 profile `dependencies` 的键、`dsh.profile.bundles` 的项、
+> 以及 `cordis.patch.yml` 的 `name:`），三者一致。若误用无作用域名 `dsh-self-analyze`，
+> pnpm 只会生成 `node_modules/dsh-self-analyze`，而 patch 的
+> `name: '@dsh-external/dsh-self-analyze'` 会因解析不到作用域包而装配失败。
+
 这是标准的 DSH 外部 bundle 源码包，构建后按官方 profile bundle 装配：
 
 ```bash
-# 1. 装 dev 依赖（声明在 build.sh：links checkout 下的 dsh 源码作编译类型来源）
+# 1. 装 dev 依赖（build.sh 会 link 到 dsh 源码仓库取编译类型来源）
 npm install
 # 2. 构建 src → lib（自动 probe DSH_CHECKOUT）
 DSH_CHECKOUT=<你的 dsh 源码仓库目录> bash scripts/build.sh
-# 3. 装配进 profile（有注入器环境则直接热装 + 重启后由 bundles 持久装配）
-#    注入器：dev_build_plugin <本目录> → dev_install_package <本目录>
-#    或直接：把本目录加入 profile package.json 的 dsh.profile.bundles 并 link: 依赖
+# 3. 装配进 profile（任选其一）：
+#    A. 注入器环境：dev_build_plugin <本目录> → dev_install_package <本目录>
+#    B. 手动：在 profile 的 package.json 里
+#         dependencies 加  "@dsh-external/dsh-self-analyze": "link:/绝对路径/dsh-self-analyze"
+#         dsh.profile.bundles 加 "@dsh-external/dsh-self-analyze"
+#         再 pnpm install（生成 node_modules/@dsh-external/dsh-self-analyze 链接）
 ```
 
 装配后重启即在 Web 输入框可用 `/analyze`，模型也自动获得 `self_analyze` 工具。
+
+### 配置说明（对应 `cordis.patch.yml`）
+
+插件行的 `config:` 里已用注释给出了全部可选键及其默认值（见仓库内 `cordis.patch.yml`），
+需要调参直接照注释去掉 `#` 改值即可；`priceSync` 控制官方价格在线同步（默认开启）。
 
 ## 维护提示
 

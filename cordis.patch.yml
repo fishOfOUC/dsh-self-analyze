@@ -1,6 +1,20 @@
-# dsh-self-analyze 组合包 patch 层：自激活（作为官方 profile bundle 装配后无需手改配置）。
-# 只注册 /analyze 命令；无任何外部依赖，配置可选。
+# dsh-self-analyze 组合包 patch 层：作为官方 profile bundle 装配后自激活。
+# 此层只负责把插件行插入 profile；命令 /analyze 与工具 self_analyze 的配置均为可选，
+# 想让默认值生效就维持 config: {}；想调参，把下面注释里的键解开并按需改值。
 - insert:
     - id: dsh-self-analyze
       name: '@dsh-external/dsh-self-analyze'
-      config: {}
+      config:
+        # --- 可选配置（缺省即用括号内的默认值） ---
+        # 每条轮次总览里任务提示词的预览字符上限
+        # promptPreviewChars: 120
+        # 单轮过程里每步模型输出文本的预览字符上限
+        # stepPreviewChars: 400
+        # 单轮过程里工具参数摘要的字符上限
+        # toolArgsPreviewChars: 160
+        # ---- 官方价格在线同步（默认开启） ----
+        # priceSync:
+        #   enabled: true
+        #   url: https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+        #   intervalMs: 43200000        # 12 小时
+        #   timeoutMs: 15000
